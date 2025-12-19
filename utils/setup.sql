@@ -1,5 +1,5 @@
 -- Crear la tabla de registros si no existe
-CREATE TABLE IF NOT EXISTS "secret-santa".users (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".users (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL,

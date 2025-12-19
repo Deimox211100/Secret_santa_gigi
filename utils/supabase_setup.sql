@@ -5,10 +5,10 @@
 -- Project Settings > Database > SQL Editor
 
 -- 1. Create schema
-CREATE SCHEMA IF NOT EXISTS "secret-santa";
+CREATE SCHEMA IF NOT EXISTS "secret_friends_gigi";
 
 -- 2. Create users table
-CREATE TABLE IF NOT EXISTS "secret-santa".users (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".users (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL,
@@ -29,16 +29,16 @@ CREATE TABLE IF NOT EXISTS "secret-santa".users (
 );
 
 -- 3. Create secret_friends table
-CREATE TABLE IF NOT EXISTS "secret-santa".secret_friends (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".secret_friends (
     user_id INT NOT NULL,
     id_secret_friend INT NOT NULL,
     created_at TIMESTAMP DEFAULT NOW(),
-    FOREIGN KEY (user_id) REFERENCES "secret-santa".users(id) ON DELETE CASCADE,
-    FOREIGN KEY (id_secret_friend) REFERENCES "secret-santa".users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES "secret_friends_gigi".users(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_secret_friend) REFERENCES "secret_friends_gigi".users(id) ON DELETE CASCADE
 );
 
 -- 4. Create admin table
-CREATE TABLE IF NOT EXISTS "secret-santa".admin (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".admin (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
@@ -47,30 +47,30 @@ CREATE TABLE IF NOT EXISTS "secret-santa".admin (
 
 -- 5. Insert default admin user
 -- IMPORTANT: Change the password after first login!
-INSERT INTO "secret-santa".admin (username, password) 
+INSERT INTO "secret_friends_gigi".admin (username, password) 
 VALUES ('gota', 'change_this_password')
 ON CONFLICT (username) DO NOTHING;
 
 -- 6. Create indexes for better performance
-CREATE INDEX IF NOT EXISTS idx_users_character_name ON "secret-santa".users(character_name);
-CREATE INDEX IF NOT EXISTS idx_users_email ON "secret-santa".users(email);
-CREATE INDEX IF NOT EXISTS idx_secret_friends_user_id ON "secret-santa".secret_friends(user_id);
-CREATE INDEX IF NOT EXISTS idx_secret_friends_friend_id ON "secret-santa".secret_friends(id_secret_friend);
+CREATE INDEX IF NOT EXISTS idx_users_character_name ON "secret_friends_gigi".users(character_name);
+CREATE INDEX IF NOT EXISTS idx_users_email ON "secret_friends_gigi".users(email);
+CREATE INDEX IF NOT EXISTS idx_secret_friends_user_id ON "secret_friends_gigi".secret_friends(user_id);
+CREATE INDEX IF NOT EXISTS idx_secret_friends_friend_id ON "secret_friends_gigi".secret_friends(id_secret_friend);
 
 -- 7. Enable Row Level Security (RLS) - Optional but recommended
-ALTER TABLE "secret-santa".users ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "secret-santa".secret_friends ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "secret-santa".admin ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "secret_friends_gigi".users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "secret_friends_gigi".secret_friends ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "secret_friends_gigi".admin ENABLE ROW LEVEL SECURITY;
 
 -- 8. Create policies for service role access (allows your app to access data)
 -- These policies allow full access when using the service role key
-CREATE POLICY "Enable all access for service role" ON "secret-santa".users
+CREATE POLICY "Enable all access for service role" ON "secret_friends_gigi".users
     FOR ALL USING (true);
 
-CREATE POLICY "Enable all access for service role" ON "secret-santa".secret_friends
+CREATE POLICY "Enable all access for service role" ON "secret_friends_gigi".secret_friends
     FOR ALL USING (true);
 
-CREATE POLICY "Enable all access for service role" ON "secret-santa".admin
+CREATE POLICY "Enable all access for service role" ON "secret_friends_gigi".admin
     FOR ALL USING (true);
 
 -- ============================================

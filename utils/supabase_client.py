@@ -30,8 +30,8 @@ def get_supabase_client() -> Client:
                 "SUPABASE_URL and SUPABASE_KEY must be set in environment variables"
             )
         
-        # Configure client to use 'secret-santa' schema
-        options = ClientOptions(schema="secret-santa")
+        # Configure client to use 'secret_friends_gigi' schema
+        options = ClientOptions(schema="secret_friends_gigi")
         _supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY, options=options)
     
     return _supabase_client

@@ -1,14 +1,14 @@
 -- Initialize the database schema
-CREATE SCHEMA IF NOT EXISTS "secret-santa";
+CREATE SCHEMA IF NOT EXISTS "secret_friends_gigi";
 
 -- Create the secret_friends table
-CREATE TABLE IF NOT EXISTS "secret-santa".secret_friends (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".secret_friends (
     user_id int not null,
     id_secret_friend int not null
 );
 
 -- Create the admin table
-CREATE TABLE IF NOT EXISTS "secret-santa".admin (
+CREATE TABLE IF NOT EXISTS "secret_friends_gigi".admin (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
